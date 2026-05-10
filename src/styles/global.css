@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: #0E1116;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-text;
+    font-feature-settings: 'ss01';
+  }
+
+  a {
+    @apply text-amber transition-colors;
+  }
+  a:hover {
+    color: #F2B14A;
+  }
+
+  ::selection {
+    background: rgba(232, 159, 45, 0.35);
+    color: #F2EFE9;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E89F2D;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-content px-6 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply font-sans text-xs uppercase tracking-[0.18em] text-amber;
+  }
+
+  .section {
+    @apply py-24 sm:py-28 md:py-32;
+  }
+
+  .divider-ornament {
+    @apply mx-auto h-px w-[60px] bg-amber/70;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-200 focus-visible:outline-amber;
+    will-change: transform;
+  }
+
+  .btn-primary {
+    @apply btn bg-amber text-bg shadow-[0_8px_24px_-12px_rgba(232,159,45,0.6)] hover:bg-amber-hover hover:scale-[1.02];
+  }
+  .btn-primary:hover {
+    box-shadow: 0 10px 30px -10px rgba(232,159,45,0.55), 0 0 0 1px rgba(232,159,45,0.4);
+  }
+
+  .btn-ghost {
+    @apply btn border border-border bg-transparent text-text hover:border-amber hover:text-amber;
+  }
+
+  .btn-lg {
+    @apply px-7 py-4 text-base;
+  }
+
+  .card {
+    @apply rounded-xl border border-border bg-surface p-7 transition-all duration-300;
+  }
+  .card:hover {
+    border-color: rgba(232, 159, 45, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -22px rgba(0,0,0,0.7);
+  }
+
+  .field {
+    @apply w-full rounded-md border border-border bg-bg px-4 py-3 text-text placeholder:text-text-muted focus:border-amber focus:outline-none;
+  }
+}
+
+/* Subtle noise overlay for warmth */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 200px 200px;
+}
+
+/* Scroll-reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .btn-primary:hover,
+  .card:hover {
+    transform: none;
+  }
+}
