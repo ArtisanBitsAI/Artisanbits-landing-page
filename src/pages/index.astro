@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import WhoWeHelp from '../components/WhoWeHelp.astro';
+import Pricing from '../components/Pricing.astro';
+import FAQ from '../components/FAQ.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <About />
+    <Services />
+    <HowItWorks />
+    <WhoWeHelp />
+    <Pricing />
+    <FAQ />
+    <Contact />
+  </main>
+  <Footer />
+
+  <!--
+    Hidden form for Netlify Forms detection at build time.
+    Netlify scans static HTML for forms; this ensures the contact form is recognized.
+  -->
+  <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+    <input type="text" name="name" />
+    <input type="email" name="email" />
+    <input type="text" name="business-type" />
+    <textarea name="frustration"></textarea>
+  </form>
+</BaseLayout>

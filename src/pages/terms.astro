@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const updated = 'January 2026';
+---
+
+<BaseLayout
+  title="Terms & Conditions — ArtisanBits"
+  description="Terms and conditions for using ArtisanBits AI services."
+  pathname="/terms"
+>
+  <Nav />
+  <main id="main" class="container-x py-32">
+    <p class="eyebrow">LEGAL</p>
+    <h1 class="mt-3 font-semibold text-display-lg">Terms &amp; Conditions</h1>
+    <p class="mt-4 text-sm text-text-muted">Last updated: {updated}</p>
+
+    <div class="prose-content mt-10 max-w-3xl space-y-6 text-text-muted">
+      <p class="rounded-md border border-amber/30 bg-amber/5 p-4 text-text">
+        <strong class="text-text">Placeholder terms.</strong> Final language will be reviewed by
+        counsel before launch. The intent below describes how we actually work.
+      </p>
+
+      <h2 class="font-display text-2xl font-semibold text-text">Engagements</h2>
+      <p>
+        Audits, sprints, and builds are scoped in writing before work begins. You'll know the
+        deliverable and the price up front. No hourly billing surprises.
+      </p>
+
+      <h2 class="font-display text-2xl font-semibold text-text">Retainers</h2>
+      <p>
+        Monthly retainer plans are month-to-month. You may cancel or pause with 30 days' written
+        notice. We don't lock anyone into year-long contracts.
+      </p>
+
+      <h2 class="font-display text-2xl font-semibold text-text">Ownership</h2>
+      <p>
+        You own the configurations, prompts, integrations, and documentation we build for you. If
+        you leave, you keep what we built.
+      </p>
+
+      <h2 class="font-display text-2xl font-semibold text-text">Confidentiality</h2>
+      <p>
+        We treat your operational data and customer information as confidential. We never use your
+        data to train AI models, and we don't share it with any other client.
+      </p>
+
+      <h2 class="font-display text-2xl font-semibold text-text">Liability</h2>
+      <p>
+        Services are provided as described. ArtisanBits AI is not liable for indirect or
+        consequential damages. Specific liability caps will be defined per engagement.
+      </p>
+
+      <h2 class="font-display text-2xl font-semibold text-text">Governing law</h2>
+      <p>
+        These terms are governed by the laws of the Commonwealth of Kentucky.
+      </p>
+
+      <h2 class="font-display text-2xl font-semibold text-text">Contact</h2>
+      <p>
+        ArtisanBits AI / P2PS Media, LLC<br />
+        matt@artisanbits.ai · (304) 582-1627
+      </p>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
