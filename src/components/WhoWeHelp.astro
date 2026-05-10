@@ -1,0 +1,51 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const segments = [
+  { icon: 'lucide:thermometer', name: 'HVAC & Mechanical', line: 'Stop losing after-hours emergency calls to voicemail.' },
+  { icon: 'lucide:wrench', name: 'Plumbing', line: 'Book jobs while you\'re under a sink.' },
+  { icon: 'lucide:zap', name: 'Electrical', line: 'Automated follow-ups on every estimate you send.' },
+  { icon: 'lucide:leaf', name: 'Lawn Care & Landscaping', line: 'Seasonal booking surges handled without seasonal hires.' },
+  { icon: 'lucide:utensils', name: 'Restaurants', line: "AI that takes reservations and answers 'are you open?' at 11pm." },
+  { icon: 'lucide:calculator', name: 'Accounting & Bookkeeping', line: 'Client intake and document collection on autopilot.' },
+];
+---
+
+<section id="who-we-help" class="section">
+  <div class="container-x">
+    <header class="reveal max-w-3xl">
+      <p class="eyebrow">WHO WE HELP</p>
+      <h2 class="mt-4 font-semibold text-display-lg">
+        Built for the businesses that keep your town running.
+      </h2>
+      <p class="mt-5 max-w-prose text-text-muted">
+        We specialize in home service businesses — the trades that are too busy doing the work to
+        worry about technology. If you run one of these, we built ArtisanBits for you:
+      </p>
+    </header>
+
+    <div class="reveal mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {segments.map((s) => (
+        <article class="card">
+          <div class="flex items-start gap-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-bg text-amber">
+              <Icon name={s.icon} width="20" height="20" />
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-semibold text-text">{s.name}</h3>
+              <p class="mt-2 text-sm italic text-text-muted">"{s.line}"</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="reveal mt-12 max-w-prose text-text-muted">
+      Don't see your industry? If your business answers phones, books appointments, or juggles
+      customer data across tools — we can probably help.
+      <a href="#contact" class="font-semibold text-amber hover:underline">
+        Book a free audit and we'll tell you in 15 minutes.
+      </a>
+    </p>
+  </div>
+</section>

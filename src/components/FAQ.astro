@@ -1,0 +1,80 @@
+---
+const faqs = [
+  {
+    q: 'What makes ArtisanBits different from other AI agencies?',
+    a: "Most AI agencies target tech companies or large enterprises. We exclusively serve home service businesses and local shops — HVAC, plumbing, electrical, lawn care, restaurants, and small professional offices. We speak your language, know your tools (ServiceTitan, Jobber, Housecall Pro), and price for your budget. You work directly with Matt, the founder — not a sales team or offshore developers.",
+  },
+  {
+    q: "I'm not technical. Will this work for me?",
+    a: "That's exactly who we built this for. You don't touch the AI — we install it, configure it, and maintain it. If something breaks, we fix it. Most of our clients couldn't tell you what an API is, and they don't need to. If you can answer a phone, you can use what we build.",
+  },
+  {
+    q: 'How long does it take to get up and running?',
+    a: 'Most builds go live within 30 days of project kickoff. The free Profit Leak Audit takes 15 minutes. The optional AI Readiness Sprint takes 2 weeks. A typical voice agent or workflow automation build takes 2–4 weeks after that.',
+  },
+  {
+    q: "What if AI isn't the right fit for my business?",
+    a: "We'll tell you. The free audit exists specifically to answer that question. If your operations don't have enough automation potential to justify the investment, we'll say so — and we'll point you to simpler tools that might help in the meantime.",
+  },
+  {
+    q: 'What does the monthly retainer actually include?',
+    a: 'AI tools aren\'t "set and forget." The language models we build on update every quarter. Your scheduling software pushes changes. Customer scripts drift. The retainer covers ongoing monitoring, maintenance, prompt tuning, new automations each quarter, and a monthly strategy call with Matt. Think of it like a maintenance plan for your AI — without it, things quietly break.',
+  },
+  {
+    q: 'Can I cancel anytime?',
+    a: 'Yes. All retainer plans are month-to-month. Cancel or pause with 30 days notice — no penalties, no long-term contracts. You own everything we build for you.',
+  },
+  {
+    q: 'What tools do you integrate with?',
+    a: "We work with the tools home service businesses actually use: ServiceTitan, Jobber, Housecall Pro, QuickBooks, Google Calendar, and most CRM and scheduling platforms. If you use it, we can probably connect to it. We'll confirm during the free audit.",
+  },
+  {
+    q: 'How much does a typical engagement cost?',
+    a: "The free audit costs nothing. The AI Readiness Sprint is $2,500 fixed. Custom builds start at $7,500. Monthly retainers start at $1,497/mo. We don't do hourly billing or vague estimates — you'll know the exact price before any work begins.",
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<section id="faq" class="section bg-surface/30">
+  <div class="container-x">
+    <header class="reveal max-w-3xl">
+      <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+      <h2 class="mt-4 font-semibold text-display-lg">
+        Honest answers, no sales speak.
+      </h2>
+    </header>
+
+    <div class="reveal mt-12 divide-y divide-border rounded-xl border border-border bg-bg/40">
+      {faqs.map((item, i) => (
+        <details class="faq-item group p-6 sm:p-7" name="faq">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left">
+            <h3 class="font-display text-lg font-semibold text-text sm:text-xl">{item.q}</h3>
+            <span
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-amber transition-transform duration-300 group-open:rotate-45"
+              aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+          </summary>
+          <p class="mt-4 max-w-3xl text-text-muted">{item.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </div>
+</section>
+
+<style>
+  .faq-item summary::-webkit-details-marker { display: none; }
+</style>

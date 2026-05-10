@@ -1,0 +1,30 @@
+---
+export interface Props {
+  href?: string;
+  label?: string;
+  variant?: 'primary' | 'ghost';
+  size?: 'md' | 'lg';
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href = '#contact',
+  label = 'Book a Free Audit',
+  variant = 'primary',
+  size = 'md',
+  class: extraClass = '',
+  ariaLabel,
+} = Astro.props;
+
+const base = variant === 'primary' ? 'btn-primary' : 'btn-ghost';
+const sizeClass = size === 'lg' ? 'btn-lg' : '';
+---
+<a
+  href={href}
+  class={`${base} ${sizeClass} ${extraClass}`.trim()}
+  aria-label={ariaLabel ?? label}
+>
+  <span><slot>{label}</slot></span>
+  <span aria-hidden="true">→</span>
+</a>

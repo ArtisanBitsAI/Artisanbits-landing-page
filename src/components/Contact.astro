@@ -1,0 +1,129 @@
+---
+const businessTypes = [
+  'HVAC',
+  'Plumbing',
+  'Electrical',
+  'Lawn Care / Landscaping',
+  'Restaurant',
+  'Accounting / Bookkeeping',
+  'Other',
+];
+
+// Booking URL — swap when Cal.com / Calendly is ready
+const bookingUrl = 'https://cal.com/mattmadden';
+---
+
+<section id="contact" class="section">
+  <div class="container-x">
+    <header class="reveal max-w-3xl">
+      <p class="eyebrow">GET IN TOUCH</p>
+      <h2 class="mt-4 font-semibold text-display-lg">
+        Let's find your profit leaks.
+      </h2>
+      <p class="mt-5 max-w-prose text-text-muted">
+        Book a free 15-minute call and we'll walk through your operations together. No pitch, no
+        pressure — just an honest look at where AI could save you time and money.
+      </p>
+    </header>
+
+    <div class="reveal mt-12 grid gap-10 lg:grid-cols-12">
+      <!-- Booking embed -->
+      <div class="lg:col-span-7">
+        <div class="card flex flex-col items-start gap-6">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-2 w-2 rounded-full bg-sage"></span>
+            <span class="text-xs uppercase tracking-wider text-text-muted">Fastest way to talk</span>
+          </div>
+          <h3 class="font-display text-2xl font-semibold text-text">
+            Grab a 15-minute slot on Matt's calendar
+          </h3>
+          <p class="text-text-muted">
+            Pick a time that works. You'll get a calendar invite with a Zoom link and a couple of
+            short prep questions so we can hit the ground running.
+          </p>
+
+          <!--
+            Booking embed placeholder.
+            Replace the contents of #booking-embed with the Cal.com or Calendly embed snippet.
+            Cal.com example:
+              <script type="text/javascript" src="https://app.cal.com/embed/embed.js" async></script>
+              <div data-cal-link="mattmadden/15min" data-cal-config='{"theme":"dark"}'></div>
+          -->
+          <div id="booking-embed" class="w-full">
+            <a href={bookingUrl} class="btn-primary btn-lg" target="_blank" rel="noopener">
+              <span>Book Your Free Profit Leak Audit</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <p class="text-xs text-text-muted">
+            Or call Matt directly: <a href="tel:+13045821627" class="text-text">(304) 582-1627</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Fallback form (Netlify Forms compatible) -->
+      <div class="lg:col-span-5">
+        <div class="card">
+          <h3 class="font-display text-xl font-semibold text-text">Prefer email?</h3>
+          <p class="mt-2 text-sm text-text-muted">
+            Drop us a note and we'll get back to you within 24 hours.
+          </p>
+
+          <!--
+            This form is wired for Netlify Forms (auto-detected on deploy).
+            For SiteGround or other static hosts: replace `action` with a Formspree endpoint
+            (e.g. action="https://formspree.io/f/your-id") or wire to a PHP/server handler.
+          -->
+          <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="mt-6 space-y-4"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="hidden">
+              <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+            </p>
+
+            <div>
+              <label for="name" class="mb-1 block text-xs font-medium uppercase tracking-wider text-text-muted">Name</label>
+              <input id="name" name="name" type="text" required autocomplete="name" class="field" />
+            </div>
+
+            <div>
+              <label for="email" class="mb-1 block text-xs font-medium uppercase tracking-wider text-text-muted">Email</label>
+              <input id="email" name="email" type="email" required autocomplete="email" class="field" />
+            </div>
+
+            <div>
+              <label for="business-type" class="mb-1 block text-xs font-medium uppercase tracking-wider text-text-muted">Business type</label>
+              <select id="business-type" name="business-type" required class="field">
+                <option value="">Choose one…</option>
+                {businessTypes.map((b) => (
+                  <option value={b}>{b}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label for="frustration" class="mb-1 block text-xs font-medium uppercase tracking-wider text-text-muted">Biggest frustration right now (optional)</label>
+              <textarea id="frustration" name="frustration" rows="4" class="field"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary w-full">
+              <span>Send Message</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="mt-6 border-t border-border pt-5 text-sm text-text-muted">
+            <p>📞 Or call Matt directly: <a href="tel:+13045821627" class="text-text">(304) 582-1627</a></p>
+            <p class="mt-1">📧 <a href="mailto:matt@artisanbits.ai" class="text-text">matt@artisanbits.ai</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

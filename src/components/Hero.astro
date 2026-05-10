@@ -1,0 +1,71 @@
+---
+const trustSignals = [
+  '30-day delivery',
+  'Cancel anytime',
+  'Based in Northern Kentucky',
+  'Built by a former enterprise AI consultant',
+];
+---
+
+<section id="top" class="relative overflow-hidden pt-32 sm:pt-40 md:pt-44">
+  <!-- background warm glow -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[80%]" aria-hidden="true">
+    <div class="absolute left-1/2 top-0 h-[640px] w-[1100px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
+      style="background: radial-gradient(closest-side, rgba(232,159,45,0.25), transparent 70%);">
+    </div>
+    <div class="absolute left-[15%] top-[200px] h-[280px] w-[280px] rounded-full opacity-30 blur-3xl"
+      style="background: radial-gradient(closest-side, rgba(123,160,152,0.25), transparent 70%);">
+    </div>
+  </div>
+
+  <div class="container-x">
+    <p class="eyebrow opacity-0 animate-fade-up" style="animation-delay: 60ms;">
+      AI FOR HOME SERVICE BUSINESSES
+    </p>
+
+    <h1
+      class="mt-5 max-w-[18ch] font-display font-semibold text-display-xl text-text opacity-0 animate-fade-up"
+      style="animation-delay: 180ms;"
+    >
+      Stop missing calls. Stop double-entering data. Get your evenings back.
+    </h1>
+
+    <p
+      class="mt-6 max-w-prose text-lg text-text-muted opacity-0 animate-fade-up sm:text-xl"
+      style="animation-delay: 360ms;"
+    >
+      We build AI that answers your phones, books your jobs, and runs your front office —
+      so you can run your business. Built for HVAC, plumbing, electrical, and lawn care shops.
+      Live in 30 days.
+    </p>
+
+    <div
+      class="mt-10 flex flex-col items-start gap-5 opacity-0 animate-fade-up sm:flex-row sm:items-center"
+      style="animation-delay: 540ms;"
+    >
+      <a href="#contact" class="btn-primary btn-lg">
+        <span>Book a Free 15-Minute Profit Leak Audit</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a href="tel:+13045821627" class="text-sm text-text-muted hover:text-text">
+        or call Matt directly: <span class="text-text">(304) 582-1627</span>
+      </a>
+    </div>
+
+    <p class="mt-6 max-w-prose text-xs text-text-muted opacity-0 animate-fade-up" style="animation-delay: 700ms;">
+      Your data stays yours. We never train AI on your customer information. Cancel anytime.
+    </p>
+
+    <ul
+      class="mt-12 flex flex-wrap gap-x-7 gap-y-3 border-t border-border/60 pt-6 text-xs text-text-muted opacity-0 animate-fade-up"
+      style="animation-delay: 860ms;"
+    >
+      {trustSignals.map((t) => (
+        <li class="flex items-center gap-2">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true"></span>
+          <span>{t}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

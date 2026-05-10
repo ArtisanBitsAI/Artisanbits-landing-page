@@ -1,0 +1,65 @@
+---
+const year = new Date().getFullYear();
+
+const navLinks = [
+  { href: '#services', label: 'Services' },
+  { href: '#how-it-works', label: 'How It Works' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#about', label: 'About' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#contact', label: 'Contact' },
+];
+
+const connect = [
+  { href: 'https://www.linkedin.com/in/matthew-madden/', label: 'LinkedIn' },
+  { href: 'https://aiagentinsider.substack.com', label: 'Newsletter (AI for Main Street)' },
+  { href: 'https://www.x.com/aiagentinsider', label: 'X / Twitter' },
+];
+---
+
+<footer class="relative mt-section border-t border-border bg-surface/30">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-3">
+    <div>
+      <div class="font-display text-2xl font-semibold text-text">
+        Artisan<span class="text-amber">Bits</span> <span class="text-text-muted">AI</span>
+      </div>
+      <p class="mt-4 max-w-sm text-text-muted">
+        A small shop that helps small shops.<br />
+        Based in Northern Kentucky.
+      </p>
+    </div>
+
+    <div>
+      <p class="eyebrow mb-4">Site</p>
+      <ul class="grid grid-cols-2 gap-y-2 text-sm text-text">
+        {navLinks.map((l) => (
+          <li><a href={l.href} class="text-text hover:text-amber">{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <p class="eyebrow mb-4">Connect</p>
+      <ul class="space-y-2 text-sm">
+        {connect.map((c) => (
+          <li>
+            <a href={c.href} class="text-text hover:text-amber" rel="noopener" target="_blank">{c.label} →</a>
+          </li>
+        ))}
+        <li class="pt-2 text-text-muted">matt@artisanbits.ai</li>
+        <li class="text-text-muted">(304) 582-1627</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-border">
+    <div class="container-x flex flex-col gap-3 py-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} ArtisanBits AI — P2PS Media, LLC</p>
+      <p>
+        <a href="/terms" class="hover:text-text">Terms &amp; Conditions</a>
+        <span class="mx-2 text-border">|</span>
+        <a href="/privacy" class="hover:text-text">Privacy Policy</a>
+      </p>
+    </div>
+  </div>
+</footer>
